@@ -122,6 +122,16 @@ a { color: inherit; text-decoration: none; }
 }
 
 // ── Home Intro ─────────────────────────────────────────────
+.home-title {
+  font-family: $serif;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: $ink;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
 .home-intro {
   padding: 28px 0 0;
 

@@ -3,12 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.title != site.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  {% seo title=false %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Edward King",
+    "alternateName": "Ed King",
+    "url": "https://edwardk.ing",
+    "jobTitle": "Writer and teacher",
+    "description": "Writer and teacher based in Denver, Colorado. Author of detective fiction and short stories.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Denver",
+      "addressRegion": "CO",
+      "addressCountry": "US"
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Colorado Boulder" },
+      { "@type": "CollegeOrUniversity", "name": "Colorado State University" }
+    ],
+    "knowsAbout": ["fiction writing", "detective fiction", "teaching", "educational technology"],
+    "sameAs": [
+      "https://coffeebreakreads.com",
+      "https://thousandonestories.com",
+      "https://edtechnotes.substack.com",
+      "https://github.com/edking4967"
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="canvas">
@@ -18,7 +46,7 @@
         <div class="site-identity">
           <img class="site-avatar" src="{{ '/assets/images/headshot.png' | relative_url }}" alt="Pixel portrait of Edward King">
           <div>
-            <div class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+            <div class="site-title"><a href="{{ '/' | relative_url }}">Edward King</a></div>
             <div class="site-tagline">{{ site.tagline }}</div>
           </div>
         </div>

@@ -1,6 +1,6 @@
-title: Edward King
-tagline: 
-description: Writer based in Colorado.
+title: "Edward King — Writer in Denver, Colorado"
+tagline:
+description: "Edward King is a writer and teacher based in Denver, Colorado. Detective fiction, short stories, and essays on teaching and technology."
 baseurl: ""
 url: "https://edwardk.ing"
 
@@ -10,6 +10,10 @@ author:
 
 markdown: kramdown
 highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 collections:
   stories:

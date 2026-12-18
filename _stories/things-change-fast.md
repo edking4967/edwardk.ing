@@ -3,7 +3,6 @@ layout: story
 title: Things Change Fast
 venue: Walkabout 
 year: 2014
-published: false
 ---
 
 *Reprinted here with permission from Walkabout*

@@ -2,269 +2,363 @@
 ---
 
 // ── Variables ──────────────────────────────────────────────
-$navy:      #1c2b4a;
-$ink:       #0f1923;
-$body-text: #374151;
-$muted:     #6b7280;
-$light:     #9ca3af;
-$border:    #e8ecf0;
-$tag-bg:    #f1f5f9;
-$tag-border:#e2e8f0;
-$tag-text:  #475569;
-$canvas:    #d0d4da;
+$paper:     #f5efe4;
+$paper-2:   #ece4d4;
+$ink:       #16130f;
+$body-text: #3a332b;
+$muted:     #776c5f;
+$light:     #a89c8c;
+$rule:      #d9cfbe;
+$accent:    #c8401c;
+$accent-dk: #9e2f11;
 
-$serif: 'Cormorant Garamond', Georgia, serif;
-$sans:  'Inter', Helvetica, Arial, sans-serif;
+$serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+$mono:  'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+
+@mixin display($wght: 600, $soft: 0, $opsz: 144) {
+  font-family: $serif;
+  font-weight: $wght;
+  font-variation-settings: "opsz" $opsz, "SOFT" $soft, "WONK" 0;
+}
+
+@mixin label {
+  font-family: $mono;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
 // ── Reset ──────────────────────────────────────────────────
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body {
-  font-family: $sans;
-  font-size: 15px;
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $serif;
+  font-variation-settings: "opsz" 14;
+  font-weight: 400;
   color: $ink;
-  background: #fff;
+  background: $paper;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
 
 a { color: inherit; text-decoration: none; }
 
+::selection { background: $accent; color: $paper; }
+
 // ── Canvas & Page ──────────────────────────────────────────
-.canvas {
-  min-height: 100vh;
-}
+.canvas { min-height: 100vh; }
 
 .page {
-  max-width: 860px;
+  max-width: 960px;
   margin: 0 auto;
-  background: #fff;
 }
 
 // ── Site Header ────────────────────────────────────────────
 .site-header {
-  padding: 32px 48px 22px;
-  border-bottom: 1.5px solid $navy;
+  padding: 28px 48px 18px;
+  border-bottom: 3px solid $ink;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  gap: 24px;
 }
 
 .site-identity {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .site-avatar {
-  width: 56px;
-  height: 56px;
-  max-width: 56px;
-  max-height: 56px;
+  width: 48px;
+  height: 48px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   flex-shrink: 0;
+  border: 2px solid $ink;
 }
 
 .site-title {
-  font-family: $serif;
-  font-size: 2.2em;
-  font-weight: 700;
-  color: $ink;
-  letter-spacing: -0.5px;
+  @include display(800, 0, 144);
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
   line-height: 1;
 
   a { color: inherit; }
+  a:hover { color: $accent; }
 }
 
 .site-tagline {
-  font-size: 0.74em;
-  font-weight: 400;
-  color: $navy;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  @include label;
+  font-size: 0.62rem;
+  color: $muted;
   margin-top: 6px;
+
+  &:empty { display: none; }
 }
 
 .site-nav {
   display: flex;
-  gap: 24px;
-  align-items: flex-end;
-  padding-bottom: 2px;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  justify-content: flex-end;
 
   a {
-    font-size: 0.7em;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    @include label;
+    font-size: 0.68rem;
     color: $muted;
-    transition: color 0.15s;
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
 
-    &:hover, &.active { color: $navy; }
+    &:hover { color: $ink; }
+    &.active { color: $ink; border-color: $accent; }
   }
 }
 
 // ── Main Content ───────────────────────────────────────────
 .site-content {
-  padding: 0 48px 48px;
+  padding: 0 48px 72px;
+  counter-reset: section;
 }
 
-// ── Section Labels (mirroring resume) ─────────────────────
+// ── Section Labels ─────────────────────────────────────────
 .section-label {
-  font-size: 0.66em;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $navy;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid $navy;
-  margin-bottom: 22px;
+  @include label;
+  color: $ink;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  counter-increment: section;
+
+  &::before {
+    content: counter(section, decimal-leading-zero);
+    color: $accent;
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $ink;
+  }
 }
 
 // ── Home Intro ─────────────────────────────────────────────
-.home-title {
-  font-family: $serif;
-  font-size: 1.5em;
-  font-weight: 700;
-  color: $ink;
-  letter-spacing: -0.3px;
-  line-height: 1.15;
-  margin-bottom: 10px;
-}
-
 .home-intro {
-  padding: 28px 0 0;
+  padding: 64px 0 56px;
+  border-bottom: 1px solid $rule;
+  margin-bottom: 48px;
 
   p {
-    font-size: 0.88em;
+    font-size: 1.15rem;
     color: $body-text;
-    line-height: 1.7;
-    font-weight: 300;
-    max-width: 600px;
+    line-height: 1.65;
+    max-width: 620px;
+    font-variation-settings: "opsz" 24;
+  }
+
+  a {
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover { color: $accent; }
+  }
+}
+
+.home-kicker {
+  @include label;
+  color: $accent;
+  margin-bottom: 20px;
+}
+
+.home-title {
+  @include display(300, 0, 144);
+  font-size: clamp(2.8rem, 8.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: $ink;
+  margin-bottom: 32px;
+  max-width: 13ch;
+  text-wrap: balance;
+
+  strong {
+    font-weight: 900;
+  }
+
+  em {
+    font-style: italic;
+    font-weight: 400;
+    color: $accent;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
   }
 }
 
 // ── Home Links ─────────────────────────────────────────────
 .home-links {
-  padding: 18px 0 8px;
-  font-size: 0.82em;
+  padding: 0 0 48px;
+
+  p {
+    font-size: 1.05rem;
+    color: $body-text;
+    line-height: 1.65;
+    max-width: 660px;
+    margin-bottom: 1em;
+
+    &:empty { display: none; }
+  }
 
   a {
-    color: $navy;
-    border-bottom: 1px solid $border;
+    @include display(700, 0, 72);
+    color: $ink;
+    font-size: 1.15em;
+    letter-spacing: -0.01em;
+    border-bottom: 2px solid $accent;
+    transition: color 0.15s;
 
-    &:hover { border-color: $navy; }
+    &:hover { color: $accent; }
   }
 
   .divider {
     color: $light;
-    margin: 0 10px;
+    margin: 0 12px;
+  }
+}
+
+#elsewhere p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 8px;
+
+  a {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    font-weight: 500;
+    border-bottom: none;
   }
 }
 
 // ── Publications ───────────────────────────────────────────
-.publications {
-  padding-top: 32px;
-}
+.publications { padding-top: 8px; }
 
 .pub-list {
   list-style: none;
 
   li {
-    padding: 16px 0;
-    border-bottom: 1px solid $border;
-    font-size: 0.9em;
-    line-height: 1.6;
-    color: $body-text;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    grid-template-areas:
+      "year title link"
+      "year venue venue"
+      "year quote quote";
+    column-gap: 20px;
+    align-items: baseline;
+    padding: 26px 0;
+    border-bottom: 1px solid $rule;
 
+    &:first-child { padding-top: 6px; }
     &:last-of-type { border-bottom: none; }
   }
 }
 
-.pub-link {
-  margin-left: 1rem;
-  font-size: 0.85em;
-  color: $navy;
-  background: rgba(28, 43, 74, 0.09);
-  padding: 1px 7px;
-  border-radius: 3px;
-  text-decoration: none;
-}
-.pub-link:hover {
-  background: rgba(28, 43, 74, 0.16);
+.pub-year {
+  grid-area: year;
+  @include display(800, 0, 144);
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  color: $light;
+  font-feature-settings: "lnum", "tnum";
 }
 
 .pub-title {
-  font-family: $serif;
-  font-size: 1.15em;
-  font-weight: 600;
+  grid-area: title;
+  @include display(650, 0, 144);
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   color: $ink;
+  text-wrap: balance;
 }
 
 .pub-venue {
-  font-style: italic;
+  grid-area: venue;
+  @include label;
+  font-size: 0.66rem;
   color: $muted;
+  margin-top: 10px;
 }
 
-.pub-year {
-  color: $light;
+.pub-link {
+  grid-area: link;
+  @include label;
+  font-size: 0.64rem;
+  color: $accent;
+  border: 1.5px solid $accent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+
+  &::after { content: " \2192"; }
+  &:hover { background: $accent; color: $paper; }
 }
 
 .pub-quote {
+  grid-area: quote;
   display: block;
-  margin-top: 9px;
-  font-family: $serif;
+  margin-top: 14px;
   font-style: italic;
-  font-size: 1.05em;
-  color: $muted;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  font-variation-settings: "opsz" 36, "SOFT" 100;
+  color: $body-text;
+  line-height: 1.5;
+  max-width: 600px;
+  padding-left: 18px;
+  border-left: 3px solid $accent;
 
-  &::before {
-    content: "\201C";
-    font-size: 1.2em;
-    color: $light;
-    margin-right: 1px;
-    vertical-align: -1px;
-  }
-
-  &::after {
-    content: "\201D";
-    font-size: 1.2em;
-    color: $light;
-    margin-left: 1px;
-    vertical-align: -1px;
-  }
+  &::before { content: "\201C"; }
+  &::after  { content: "\201D"; }
 }
+
+.pub-list li:hover .pub-year { color: $accent; }
 
 // ── Post List ──────────────────────────────────────────────
-.post-list {
-  padding-top: 32px;
-}
+.post-list { padding-top: 40px; }
 
 .post-item {
-  padding: 24px 0;
-  border-bottom: 1px solid $border;
+  padding: 32px 0;
+  border-bottom: 1px solid $rule;
 
   &:first-of-type { padding-top: 0; }
   &:last-of-type  { border-bottom: none; }
 }
 
 .post-item-title {
-  font-family: $serif;
-  font-size: 1.6em;
-  font-weight: 600;
+  @include display(650, 0, 144);
+  font-size: 2.2rem;
   color: $ink;
-  line-height: 1.2;
-  margin-bottom: 8px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
 
-  a:hover { color: $navy; }
+  a:hover { color: $accent; }
 }
 
 .post-item-meta {
-  font-size: 0.72em;
-  color: $light;
-  letter-spacing: 0.04em;
-  margin-bottom: 10px;
+  @include label;
+  font-size: 0.66rem;
+  color: $muted;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -272,294 +366,296 @@ a { color: inherit; text-decoration: none; }
 }
 
 .post-item-excerpt {
-  font-size: 0.87em;
+  font-size: 1.05rem;
   color: $body-text;
   line-height: 1.65;
-  font-weight: 300;
   max-width: 640px;
 }
 
 .read-more {
   display: inline-block;
-  margin-top: 12px;
-  font-size: 0.7em;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $navy;
-  border-bottom: 1px solid $navy;
-  padding-bottom: 1px;
+  margin-top: 14px;
+  @include label;
+  font-size: 0.66rem;
+  color: $accent;
+  border-bottom: 2px solid $accent;
+  padding-bottom: 2px;
 
-  &:hover { color: $muted; border-color: $muted; }
+  &::after { content: " \2192"; }
+  &:hover { color: $ink; border-color: $ink; }
 }
 
 // ── Tags ───────────────────────────────────────────────────
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
 }
 
 .tag {
-  font-size: 0.78em;
-  font-weight: 500;
-  background: $tag-bg;
-  color: $tag-text;
-  border: 1px solid $tag-border;
-  padding: 1px 7px;
-  border-radius: 3px;
-  letter-spacing: 0.02em;
+  @include label;
+  font-size: 0.6rem;
+  color: $ink;
+  background: $paper-2;
+  padding: 3px 8px;
+  border-radius: 2px;
 }
 
 // ── Post Page ──────────────────────────────────────────────
 .post-header {
-  padding: 36px 0 24px;
-  border-bottom: 1px solid $border;
-  margin-bottom: 34px;
+  padding: 72px 0 36px;
+  border-bottom: 3px solid $ink;
+  margin-bottom: 48px;
 }
 
 .post-title {
-  font-family: $serif;
-  font-size: 2.6em;
-  font-weight: 700;
+  @include display(800, 0, 144);
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
   color: $ink;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
-  margin-bottom: 14px;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  margin-bottom: 26px;
+  text-wrap: balance;
 }
 
 .post-meta {
-  font-size: 0.72em;
-  color: $light;
-  letter-spacing: 0.04em;
+  @include label;
+  font-size: 0.68rem;
+  color: $muted;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
+
+  .pub-venue, .pub-year {
+    grid-area: auto;
+    font: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    color: inherit;
+  }
+
+  .pub-venue { color: $accent; }
 }
 
-.post-body {
-  font-size: 0.97em;
+%prose {
+  font-size: 1.12rem;
   color: $body-text;
-  line-height: 1.82;
-  font-weight: 300;
-  max-width: 680px;
+  line-height: 1.75;
+  font-variation-settings: "opsz" 18;
 
-  p { margin-bottom: 1.45em; }
-
+  p { margin-bottom: 1.3em; }
   p:last-child { margin-bottom: 0; }
 
   h2 {
-    font-family: $serif;
-    font-size: 1.6em;
-    font-weight: 600;
+    @include display(700, 0, 144);
+    font-size: 2rem;
     color: $ink;
-    margin: 2.2em 0 0.6em;
-    line-height: 1.2;
-    letter-spacing: -0.2px;
+    margin: 2em 0 0.5em;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
   h3 {
-    font-size: 0.72em;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: $navy;
-    margin: 2em 0 0.6em;
-    padding-bottom: 4px;
-    border-bottom: 1.5px solid $navy;
-    display: inline-block;
-  }
-
-  blockquote {
-    margin: 1.8em 0;
-    padding: 0 0 0 22px;
-    border-left: 2px solid $navy;
-    color: $muted;
-    font-style: italic;
-    font-size: 1.04em;
-    line-height: 1.75;
-  }
-
-  code {
-    font-family: 'Courier New', monospace;
-    font-size: 0.86em;
-    background: $tag-bg;
-    border: 1px solid $tag-border;
-    padding: 1px 5px;
-    border-radius: 3px;
-    color: $navy;
-    font-weight: 400;
+    @include label;
+    color: $accent;
+    margin: 2.4em 0 0.8em;
   }
 
   a {
-    color: $navy;
-    border-bottom: 1px solid $border;
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover { color: $accent; }
+  }
 
-    &:hover { border-color: $navy; }
+  strong { font-weight: 700; color: $ink; }
+
+  blockquote {
+    margin: 2em 0;
+    padding: 0 0 0 24px;
+    border-left: 3px solid $accent;
+    color: $ink;
+    font-style: italic;
+    font-size: 1.3em;
+    line-height: 1.45;
+    font-variation-settings: "opsz" 48, "SOFT" 100;
+  }
+
+  code {
+    font-family: $mono;
+    font-size: 0.82em;
+    background: $paper-2;
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: $ink;
   }
 
   ul, ol {
-    padding-left: 1.6em;
-    margin-bottom: 1.45em;
+    padding-left: 1.4em;
+    margin-bottom: 1.3em;
 
-    li {
-      margin-bottom: 0.45em;
-      line-height: 1.65;
-    }
+    li { margin-bottom: 0.45em; }
   }
 
-  ul li::marker { color: $light; }
+  li::marker { color: $accent; }
 
   hr {
     border: none;
-    border-top: 1px solid $border;
-    margin: 2.5em 0;
+    text-align: center;
+    margin: 2.6em 0;
+
+    &::after {
+      content: "\2022  \2022  \2022";
+      white-space: pre;
+      color: $accent;
+      letter-spacing: 0.4em;
+    }
+  }
+}
+
+.post-body {
+  @extend %prose;
+  max-width: 660px;
+
+  > p:first-child::first-letter {
+    @include display(900, 0, 144);
+    float: left;
+    font-size: 4.6em;
+    line-height: 0.82;
+    margin: 0.06em 0.1em 0 0;
+    color: $accent;
   }
 }
 
 .post-back {
   display: inline-block;
-  margin-top: 40px;
-  font-size: 0.7em;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-top: 56px;
+  @include label;
+  font-size: 0.68rem;
   color: $muted;
 
-  &::before { content: "← "; }
-  &:hover { color: $navy; }
+  &::before { content: "\2190  "; white-space: pre; }
+  &:hover { color: $accent; }
 }
 
 // ── Static Page (About, etc.) ──────────────────────────────
 .page-header {
-  padding: 34px 0 20px;
-  border-bottom: 1px solid $border;
-  margin-bottom: 30px;
+  padding: 72px 0 32px;
+  border-bottom: 3px solid $ink;
+  margin-bottom: 40px;
 }
 
 .page-title {
-  font-family: $serif;
-  font-size: 2em;
-  font-weight: 700;
+  @include display(800, 0, 144);
+  font-size: clamp(3rem, 10vw, 6.5rem);
   color: $ink;
-  line-height: 1.15;
-  letter-spacing: -0.3px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+
+  &::after { content: "."; color: $accent; }
 }
 
 .page-body {
-  font-size: 0.97em;
-  color: $body-text;
-  line-height: 1.82;
-  font-weight: 300;
+  @extend %prose;
   max-width: 640px;
 
-  p { margin-bottom: 1.4em; }
-  p:last-child { margin-bottom: 0; }
-
-  h2 {
-    font-family: $serif;
-    font-size: 1.5em;
-    font-weight: 600;
+  > p:first-child {
+    font-size: 1.35em;
+    line-height: 1.45;
     color: $ink;
-    margin: 2em 0 0.6em;
-    line-height: 1.2;
-  }
-
-  a {
-    color: $navy;
-    border-bottom: 1px solid $border;
-    &:hover { border-color: $navy; }
+    font-variation-settings: "opsz" 36;
   }
 }
 
 // ── Site Footer ────────────────────────────────────────────
 .site-footer {
-  border-top: 1px solid $border;
-  padding: 18px 48px;
-  font-size: 0.7em;
-  color: $light;
+  border-top: 3px solid $ink;
+  padding: 22px 48px 32px;
+  @include label;
+  font-size: 0.66rem;
+  color: $muted;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 
   a {
-    color: $muted;
-    &:hover { color: $navy; }
+    color: $ink;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    &:hover { color: $accent; }
   }
 }
 
 // ── Coach Page ─────────────────────────────────────────────
 .coach-hero {
-  padding: 30px 0 36px;
-  border-bottom: 1px solid $border;
-  margin-bottom: 36px;
+  padding: 64px 0 48px;
+  border-bottom: 3px solid $ink;
+  margin-bottom: 44px;
 }
 
 .coach-kicker {
-  font-size: 0.7em;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $navy;
-  margin-bottom: 10px;
+  @include label;
+  color: $accent;
+  margin-bottom: 18px;
 }
 
 .coach-title {
-  font-family: $serif;
-  font-size: 2.4em;
-  font-weight: 700;
+  @include display(800, 0, 144);
+  font-size: clamp(2.8rem, 9vw, 5.8rem);
   color: $ink;
-  line-height: 1.15;
-  letter-spacing: -0.4px;
-  margin-bottom: 14px;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  margin-bottom: 24px;
+  text-wrap: balance;
 }
 
 .coach-intro {
-  font-size: 0.95em;
+  font-size: 1.25rem;
   color: $body-text;
-  font-weight: 300;
-  line-height: 1.7;
-  max-width: 520px;
+  line-height: 1.5;
+  max-width: 540px;
+  font-variation-settings: "opsz" 36;
 }
 
 .coach-services {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
-  margin-bottom: 36px;
+  margin-bottom: 56px;
 }
 
 .service-card {
-  border: 1px solid $border;
-  border-radius: 6px;
-  padding: 26px 24px;
+  background: $paper-2;
+  border-top: 6px solid $ink;
+  padding: 28px 28px 30px;
 }
 
 .service-title {
-  font-family: $serif;
-  font-size: 1.3em;
-  font-weight: 600;
+  @include label;
+  font-size: 0.72rem;
   color: $ink;
-  line-height: 1.25;
-  margin-bottom: 14px;
+  line-height: 1.5;
+  margin-bottom: 10px;
 }
 
 .service-price {
-  font-family: $serif;
-  font-size: 2.1em;
-  font-weight: 700;
-  color: $navy;
+  @include display(900, 0, 144);
+  font-size: clamp(3.6rem, 8vw, 5rem);
+  color: $accent;
   line-height: 1;
-  margin-bottom: 18px;
+  letter-spacing: -0.05em;
+  margin-bottom: 24px;
 
   span {
-    font-family: $sans;
-    font-size: 0.4em;
-    font-weight: 500;
+    @include label;
+    font-size: 0.75rem;
     color: $muted;
-    letter-spacing: 0.02em;
-    margin-left: 2px;
+    letter-spacing: 0.1em;
+    margin-left: 6px;
   }
 }
 
@@ -570,82 +666,91 @@ a { color: inherit; text-decoration: none; }
     position: relative;
     padding-left: 22px;
     margin-bottom: 10px;
-    font-size: 0.86em;
+    font-size: 1rem;
     color: $body-text;
-    line-height: 1.55;
+    line-height: 1.5;
 
     &:last-child { margin-bottom: 0; }
 
     &::before {
-      content: "\2713";
+      content: "\2014";
       position: absolute;
       left: 0;
-      color: $navy;
-      font-weight: 600;
-      font-size: 0.95em;
+      color: $accent;
+      font-weight: 700;
     }
+  }
+
+  a {
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    text-underline-offset: 3px;
   }
 }
 
 .coach-contact {
-  padding-top: 4px;
-
-  .section-label {
-    font-size: 0.95em;
-    letter-spacing: 0.1em;
-    border-bottom-width: 2px;
-    padding-bottom: 8px;
-    margin-bottom: 18px;
-  }
+  .section-label { margin-bottom: 20px; }
 }
 
 .coach-contact-row {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 6px;
 
   a {
-    display: inline-block;
-    font-family: $serif;
-    font-size: 1.25em;
-    font-weight: 600;
-    color: #fff;
-    background: $navy;
-    border: 1px solid $navy;
-    border-radius: 6px;
-    padding: 12px 22px;
+    @include display(700, 0, 72);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    letter-spacing: -0.015em;
+    color: $paper;
+    background: $ink;
+    padding: 14px 24px;
     transition: background 0.15s, transform 0.15s;
+    overflow-wrap: anywhere;
 
     &:hover {
-      background: #132038;
-      transform: translateY(-1px);
+      background: $accent;
+      transform: translateY(-2px);
     }
   }
 
-  .divider {
-    display: none;
-  }
+  .divider { display: none; }
 }
 
 // ── Responsive ─────────────────────────────────────────────
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .site-header {
-    padding: 24px;
+    padding: 20px 16px 14px;
     flex-direction: column;
-    gap: 16px;
     align-items: flex-start;
+    gap: 14px;
   }
 
-  .site-content { padding: 0 24px 40px; }
+  .site-nav { justify-content: flex-start; gap: 4px 16px; }
 
-  .site-footer { padding: 16px 24px; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .site-content { padding: 0 16px 56px; }
 
-  .post-title { font-size: 1.9em; }
+  .site-footer {
+    padding: 18px 16px 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 
-  .post-item-title { font-size: 1.35em; }
+  .home-intro { padding: 40px 0 40px; }
+
+  .pub-list li {
+    grid-template-columns: 1fr;
+    grid-template-areas: "year" "title" "venue" "quote" "link";
+
+    .pub-link { justify-self: start; margin-top: 16px; }
+  }
+
+  .pub-year { font-size: 1rem; margin-bottom: 4px; }
+
+  .post-header, .page-header, .coach-hero { padding-top: 44px; }
 
   .coach-services { grid-template-columns: 1fr; }
 
-  .coach-title { font-size: 1.9em; }
+  .service-card { padding: 24px 20px; }
 }

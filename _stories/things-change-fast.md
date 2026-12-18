@@ -6,6 +6,7 @@ year: 2014
 ---
 
 *Reprinted here with permission from Walkabout*
+{: .story-note}
 
 Things change fast, and so it is brave to be alive and in the present. Just last year I rode my bicycle to work every day; now I wait for the bus with my newspaper and my tea. I live in the middle of a noisy city; every afternoon at 3 o’clock I can hear the fireworks go off in the park, and sometimes I can’t sleep at night from the cars. There are some things I still don’t understand—who needs to take a taxi at three o’clock in the morning, for example?—but on the whole I have made my peace with everything. 
 

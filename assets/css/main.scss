@@ -175,8 +175,10 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-.home-kicker {
+.home-intro .home-kicker {
   @include label;
+  font-size: 0.72rem;
+  line-height: 1.5;
   color: $accent;
   margin-bottom: 20px;
 }
@@ -238,7 +240,9 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  row-gap: 8px;
+  gap: 8px 28px;
+
+  .divider { display: none; }
 
   a {
     font-size: clamp(1.3rem, 3vw, 1.8rem);
@@ -273,11 +277,12 @@ a { color: inherit; text-decoration: none; }
 
 .pub-year {
   grid-area: year;
-  @include display(800, 0, 144);
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  font-family: $mono;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: $light;
-  font-feature-settings: "lnum", "tnum";
+  transition: color 0.15s;
 }
 
 .pub-title {
@@ -520,7 +525,18 @@ a { color: inherit; text-decoration: none; }
   @extend %prose;
   max-width: 660px;
 
-  > p:first-child::first-letter {
+  .story-note {
+    @include label;
+    font-size: 0.68rem;
+    font-style: normal;
+    color: $muted;
+    margin-bottom: 2.2em;
+
+    em { font-style: normal; }
+  }
+
+  > p:first-child:not(.story-note)::first-letter,
+  > .story-note + p::first-letter {
     @include display(900, 0, 144);
     float: left;
     font-size: 4.6em;
@@ -746,7 +762,7 @@ a { color: inherit; text-decoration: none; }
     .pub-link { justify-self: start; margin-top: 16px; }
   }
 
-  .pub-year { font-size: 1rem; margin-bottom: 4px; }
+  .pub-year { margin-bottom: 4px; }
 
   .post-header, .page-header, .coach-hero { padding-top: 44px; }
 

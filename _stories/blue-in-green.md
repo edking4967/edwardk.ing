@@ -6,6 +6,7 @@ year: 2012
 ---
 
 *Fiction365 went defunct several years ago. Story reprinted here.*
+{: .story-note}
 
 Well, now you have her here.
 
